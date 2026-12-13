@@ -472,6 +472,61 @@ def pairs_where(conditions: list[dict], low_closed: bool) -> list[list]:
     return found
 
 
+def same_article(first: dict, second: dict) -> bool:
+    keys = ("act", "code", "headingOrdinal", "unit")
+    return all(first[key] == second[key] for key in keys)
+
+
+def below(first: tuple, second: tuple) -> bool:
+    """``first < second`` for two ``(num, den)`` pairs, by cross product."""
+    return first[0] * second[1] < second[0] * first[1]
+
+
+def reaches(condition: dict, low_number: tuple, high_number: tuple) -> bool:
+    low, high = ends_of(condition)
+    return (low is None or below(low[1:], high_number)) and (
+        high is None or below(low_number, high[1:])
+    )
+
+
+def open_meetings(conditions: list[dict]) -> list[list]:
+    """Pairs of one article whose strict ends leave out the number between them."""
+    found = []
+    for first in conditions:
+        high = ends_of(first)[1]
+        if high is None or high[0]:
+            continue
+        for second in conditions:
+            low = ends_of(second)[0]
+            if not same_article(first, second) or low is None or low[0]:
+                continue
+            if low[1:] == high[1:]:
+                found.append([first["act"], first["line"], second["line"]])
+    return found
+
+
+def holes(conditions: list[dict]) -> list[list]:
+    """Pairs of one article with numbers between them that no condition reaches."""
+    found = []
+    for first in conditions:
+        high = ends_of(first)[1]
+        if high is None:
+            continue
+        for second in conditions:
+            low = ends_of(second)[0]
+            if not same_article(first, second) or low is None:
+                continue
+            if not below(high[1:], low[1:]):
+                continue
+            if any(
+                same_article(first, third) and reaches(third, high[1:], low[1:])
+                for third in conditions
+            ):
+                continue
+            found.append([first["act"], first["line"], second["line"]])
+    return found
+
+
 def git_head(path: Path) -> str:
     result = subprocess.run(
         ["git", "-C", str(path), "rev-parse", "HEAD"],
@@ -560,6 +615,9 @@ EXPECTED_MEETINGS = [
     ["criminal", 8115, 8121],
 ]
 EXPECTED_CUTS = [["administrativeOffenses", 6603, 6609], ["criminal", 10287, 10293]]
+EXPECTED_OPEN_MEETINGS: list[list] = []
+EXPECTED_HOLES: list[list] = []
+EXPECTED_HIGH_ENDS = 12
 EXPECTED_CONDITIONS = 119
 EXPECTED_SUBSISTENCE = 6
 
@@ -584,6 +642,13 @@ def check_corpus(data: dict) -> None:
         raise ParseError(f"closed meetings {data['closedMeetings']}")
     if data["cleanCuts"] != EXPECTED_CUTS:
         raise ParseError(f"clean cuts {data['cleanCuts']}")
+    if data["openMeetings"] != EXPECTED_OPEN_MEETINGS:
+        raise ParseError(f"open meetings {data['openMeetings']}")
+    if data["holes"] != EXPECTED_HOLES:
+        raise ParseError(f"holes {data['holes']}")
+    high_ends = sum(1 for record in data["conditions"] if ends_of(record)[1] is not None)
+    if high_ends != EXPECTED_HIGH_ENDS:
+        raise ParseError(f"high ends {high_ends}")
     if any(record["excluded"] for record in data["conditions"]):
         raise ParseError("condition under an excluded heading")
     if any(record["excluded"] for record in data["records"]):
@@ -827,6 +892,18 @@ def emit_lean(data: dict) -> str:
         "theorem clean_cuts :",
         f"    cleanCuts conditions = {lean_pairs(data['cleanCuts'])} := by decide",
         "",
+        "/-- No two conditions of one article leave out the number between them. -/",
+        "theorem open_meetings :",
+        f"    openMeetings conditions = {lean_pairs(data['openMeetings'])} := by decide",
+        "",
+        "/-- No two conditions of one article have a hole between them. -/",
+        "theorem no_holes :",
+        f"    holes conditions = {lean_pairs(data['holes'])} := by decide",
+        "",
+        "/-- So many conditions have a high end. Only after a high end can a hole begin. -/",
+        "theorem high_end_count :",
+        f"    (conditions.filter (·.high != End.none)).length = {EXPECTED_HIGH_ENDS} := by decide",
+        "",
         "/-- The numbers inside `pettyFirst` and `pettySecond` are the stored lines of article 51. -/",
         "theorem petty_parts_are_stored :",
         "    " + stored("caps", ao, 510000, 1746, ["Frac.eq item.high half"]) + " ∧",
@@ -1002,6 +1079,8 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "survey": survey,
         "closedMeetings": pairs_where(conditions, True),
         "cleanCuts": pairs_where(conditions, False),
+        "openMeetings": open_meetings(conditions),
+        "holes": holes(conditions),
     }
     data["counts"] = counts_of(records)
     check_corpus(data)
@@ -1026,6 +1105,8 @@ def main() -> None:
     print(data["survey"])
     print("closed meetings", data["closedMeetings"])
     print("clean cuts", data["cleanCuts"])
+    print("open meetings", data["openMeetings"])
+    print("holes", data["holes"])
     for record in data["records"]:
         print(
             f"{record['act']} L{record['line']} art {record['article']} {record['kind']} "

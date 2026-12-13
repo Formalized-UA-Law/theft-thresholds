@@ -207,6 +207,54 @@ def closedMeetings (xs : List Condition) : List (Act × Nat × Nat) :=
 def cleanCuts (xs : List Condition) : List (Act × Nat × Nat) :=
   pairsWhere cleanCut xs
 
+/-- The number written at an end. -/
+def End.value : End → Option Frac
+  | End.none => Option.none
+  | End.closed n => Option.some n
+  | End.strict n => Option.some n
+
+/-- The strict high end of `a` is the strict low end of `b`: the number itself
+falls under neither. -/
+def openMeet (a b : Condition) : Bool :=
+  match a.high, b.low with
+  | End.strict x, End.strict y => Frac.eq x y
+  | _, _ => false
+
+/-- Every pair of conditions of one article that leaves out the number between them. -/
+def openMeetings (xs : List Condition) : List (Act × Nat × Nat) :=
+  pairsWhere openMeet xs
+
+/-- A low end that lies below `y`. -/
+def End.startsBelow : End → Frac → Bool
+  | End.none, _ => true
+  | End.closed n, y => Frac.lt n y
+  | End.strict n, y => Frac.lt n y
+
+/-- A high end that lies above `x`. -/
+def End.endsAbove : End → Frac → Bool
+  | End.none, _ => true
+  | End.closed n, x => Frac.lt x n
+  | End.strict n, x => Frac.lt x n
+
+/-- The low end of `c` is below `y` and its high end is above `x`. Only then can
+a value strictly between `x` and `y` satisfy `c`. -/
+def Condition.reaches (c : Condition) (x y : Frac) : Bool :=
+  c.low.startsBelow y && c.high.endsAbove x
+
+/-- The high end of `a` is below the low end of `b`, and no condition of the
+article reaches between the two numbers. -/
+def holeBetween (xs : List Condition) (a b : Condition) : Bool :=
+  match a.high.value, b.low.value with
+  | some x, some y =>
+      Frac.lt x y && xs.all fun c => !(sameArticle a c && c.reaches x y)
+  | _, _ => false
+
+/-- Every pair of conditions of one article with a hole between them. It is a
+candidate only: whether a value in the hole should fall under the article is
+decided outside this kernel. -/
+def holes (xs : List Condition) : List (Act × Nat × Nat) :=
+  pairsWhere (holeBetween xs) xs
+
 def half : Frac := { num := 1, den := 2 }
 
 def whole (n : Nat) : Frac := { num := n, den := 1 }
@@ -382,6 +430,87 @@ theorem closed_ends_meet_exactly_there (n v : Frac) :
     exact Nat.le_antisymm h.1 h.2
   · intro h
     exact ⟨Nat.le_of_eq h, Nat.le_of_eq h.symm⟩
+
+private theorem lt_of_lt_of_le_cross (a b c d e f : Nat) (hf : 0 < f)
+    (h1 : a * d < c * b) (h2 : c * f ≤ e * d) : a * f < e * b := by
+  have p := Nat.mul_lt_mul_of_pos_right h1 hf
+  have q := Nat.mul_le_mul_right b h2
+  have r : a * f * d < e * b * d := by grind
+  exact Nat.lt_of_mul_lt_mul_right r
+
+private theorem lt_of_le_of_lt_cross (a b c d e f : Nat) (hb : 0 < b)
+    (h1 : a * d ≤ c * b) (h2 : c * f < e * d) : a * f < e * b := by
+  have p := Nat.mul_le_mul_right f h1
+  have q := Nat.mul_lt_mul_of_pos_right h2 hb
+  have r : a * f * d < e * b * d := by grind
+  exact Nat.lt_of_mul_lt_mul_right r
+
+private theorem low_end_fails (e : End) (y v : Frac) (hw : e.wf = true)
+    (h : e.startsBelow y = false) (hy : Frac.lt v y = true) : e.above v = false := by
+  cases e with
+  | none => simp [End.startsBelow] at h
+  | closed n =>
+    simp [End.startsBelow, End.above, End.wf, Frac.wf, Frac.lt, Frac.le] at *
+    exact lt_of_lt_of_le_cross _ _ _ _ _ _ hw.1.2 hy h
+  | strict n =>
+    simp [End.startsBelow, End.above, End.wf, Frac.wf, Frac.lt] at *
+    exact Nat.le_of_lt (lt_of_lt_of_le_cross _ _ _ _ _ _ hw.1.2 hy h)
+
+private theorem high_end_fails (e : End) (x v : Frac) (hw : e.wf = true)
+    (h : e.endsAbove x = false) (hx : Frac.lt x v = true) : e.below v = false := by
+  cases e with
+  | none => simp [End.endsAbove] at h
+  | closed n =>
+    simp [End.endsAbove, End.below, End.wf, Frac.wf, Frac.lt, Frac.le] at *
+    exact lt_of_le_of_lt_cross _ _ _ _ _ _ hw.1.2 h hx
+  | strict n =>
+    simp [End.endsAbove, End.below, End.wf, Frac.wf, Frac.lt] at *
+    exact Nat.le_of_lt (lt_of_le_of_lt_cross _ _ _ _ _ _ hw.1.2 h hx)
+
+/-- For every condition and every value: where a condition does not reach
+between two numbers, no value strictly between them satisfies it. This is what
+an entry of `holes` means. -/
+theorem nothing_holds_in_a_hole (c : Condition) (x y v : Frac)
+    (hl : c.low.wf = true) (hh : c.high.wf = true)
+    (h : c.reaches x y = false) (hx : Frac.lt x v = true) (hy : Frac.lt v y = true) :
+    c.holds v = false := by
+  simp only [Condition.reaches, Bool.and_eq_false_iff] at h
+  simp only [Condition.holds, Bool.and_eq_false_iff]
+  cases h with
+  | inl h => exact Or.inl (low_end_fails _ _ _ hl h hy)
+  | inr h => exact Or.inr (high_end_fails _ _ _ hh h hx)
+
+/-- A strict high end and a strict low end at the same number: the number
+itself satisfies neither. -/
+theorem strict_ends_leave_the_number_out (n v : Frac) (h : Frac.same v n) :
+    ((End.strict n).below v || (End.strict n).above v) = false := by
+  simp only [End.below, End.above, Frac.lt, Frac.same] at *
+  simp [h]
+
+/-- The hole test is not empty: a cap at two and a floor at five leave a hole. -/
+example :
+    holes
+      [{ act := Act.criminal, unit := MoneyUnit.taxFreeMinimum, code := 10000,
+         headingOrdinal := 1, part := 1, index := 1, line := 1, low := End.none,
+         high := End.closed (whole 2), excluded := false },
+       { act := Act.criminal, unit := MoneyUnit.taxFreeMinimum, code := 10000,
+         headingOrdinal := 1, part := 2, index := 2, line := 2,
+         low := End.closed (whole 5), high := End.none, excluded := false }] =
+      [(Act.criminal, 1, 2)] := by decide
+
+/-- A third condition from three to four does not close the hole from two to
+five; one from two to five does. -/
+example :
+    holes
+      [{ act := Act.criminal, unit := MoneyUnit.taxFreeMinimum, code := 10000,
+         headingOrdinal := 1, part := 1, index := 1, line := 1, low := End.none,
+         high := End.closed (whole 2), excluded := false },
+       { act := Act.criminal, unit := MoneyUnit.taxFreeMinimum, code := 10000,
+         headingOrdinal := 1, part := 2, index := 2, line := 2,
+         low := End.closed (whole 2), high := End.closed (whole 5), excluded := false },
+       { act := Act.criminal, unit := MoneyUnit.taxFreeMinimum, code := 10000,
+         headingOrdinal := 1, part := 3, index := 3, line := 3,
+         low := End.strict (whole 5), high := End.none, excluded := false }] = [] := by decide
 
 /-- For every number and every value: a closed high end and a strict low end
 at the same number are never both satisfied, and one of them always is. -/

@@ -181,6 +181,18 @@ theorem closed_meetings :
 theorem clean_cuts :
     cleanCuts conditions = [(Act.administrativeOffenses, 6603, 6609), (Act.criminal, 10287, 10293)] := by decide
 
+/-- No two conditions of one article leave out the number between them. -/
+theorem open_meetings :
+    openMeetings conditions = [] := by decide
+
+/-- No two conditions of one article have a hole between them. -/
+theorem no_holes :
+    holes conditions = [] := by decide
+
+/-- So many conditions have a high end. Only after a high end can a hole begin. -/
+theorem high_end_count :
+    (conditions.filter (·.high != End.none)).length = 12 := by decide
+
 /-- The numbers inside `pettyFirst` and `pettySecond` are the stored lines of article 51. -/
 theorem petty_parts_are_stored :
     caps.any (fun item => (item.act == Act.administrativeOffenses) && decide (item.code = 510000) && decide (item.line = 1746) && Frac.eq item.high half) = true ∧
