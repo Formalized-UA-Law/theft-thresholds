@@ -1,0 +1,286 @@
+{
+  "corpusCommit": "736055ecb1cecf8a1a739a04ae59545ebcbd44fd",
+  "skeletonCommit": "19efb0127dc0829e390e164e9a661e62ed630a57",
+  "unit": "taxFreeMinimum",
+  "acts": [
+    {
+      "act": "administrativeOffenses",
+      "nreg": "8073-10",
+      "editionDate": "2026-11-15",
+      "sourceSha256": "3293361485b42657a2fd5fc686e196c3d4987e95e2076b4b0251d962e25759b0",
+      "textSha256": "d1bacd493365ee195d518757d0b54738cf11c44205e50fe3b93339a64f835fc4",
+      "articleCount": 784
+    },
+    {
+      "act": "criminal",
+      "nreg": "2341-14",
+      "editionDate": "2026-11-28",
+      "sourceSha256": "eb134ee0ddcfbbf2c7dc6dbfc50c2d7ab06377df36506bbe954c23a2fa3d8d61",
+      "textSha256": "7899a8058e4ba6260fa2ac53ef6c291c8292073f235f9742652704da37cb5894",
+      "articleCount": 566
+    }
+  ],
+  "records": [
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1746,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "cap",
+      "high": {
+        "num": 1,
+        "den": 2
+      },
+      "highPhrase": "0,5",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1749,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "fineBand",
+      "low": {
+        "num": 50,
+        "den": 1
+      },
+      "high": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "п'ятдесяти",
+      "highPhrase": "ста",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1752,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "band",
+      "low": {
+        "num": 1,
+        "den": 2
+      },
+      "high": {
+        "num": 2,
+        "den": 1
+      },
+      "lowPhrase": "0,5",
+      "highPhrase": "двох",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1755,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "fineBand",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "high": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "ста",
+      "highPhrase": "трьохсот",
+      "index": 2
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1761,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "fineBand",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "high": {
+        "num": 600,
+        "den": 1
+      },
+      "lowPhrase": "трьохсот",
+      "highPhrase": "шестисот",
+      "index": 3
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1767,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "fineBand",
+      "low": {
+        "num": 600,
+        "den": 1
+      },
+      "high": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "шестисот",
+      "highPhrase": "однієї тисячі",
+      "index": 4
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "165-1",
+      "key": [
+        165,
+        1
+      ],
+      "code": 1650100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6603,
+      "excluded": false,
+      "subject": "control",
+      "kind": "cap",
+      "high": {
+        "num": 300,
+        "den": 1
+      },
+      "highPhrase": "трьохсот",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "165-1",
+      "key": [
+        165,
+        1
+      ],
+      "code": 1650100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6609,
+      "excluded": false,
+      "subject": "control",
+      "kind": "floor",
+      "strict": true,
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "трьохсот",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5178,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "band",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "high": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "ста",
+      "highPhrase": "двохсот п'ятдесяти",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5181,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "floor",
+      "strict": false,
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 5184,
+      "excluded": false,
+      "subject": "theft",
+      "kind": "floor",
+      "strict": false,
+      "low": {
+        "num": 600,
+        "den": 1
+      },
+      "lowPhrase": "шістсот",
+      "index": 2
+    }
+  ],
+  "counts": {
+    "cap": 2,
+    "band": 2,
+    "fineBand": 4,
+    "floor": 3
+  }
+}

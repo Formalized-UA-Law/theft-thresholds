@@ -1,0 +1,6 @@
+name = "theftThresholds"
+version = "0.1.0"
+defaultTargets = ["TheftThresholds"]
+
+[[lean_lib]]
+name = "TheftThresholds"
