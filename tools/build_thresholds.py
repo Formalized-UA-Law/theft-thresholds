@@ -9,9 +9,16 @@ damage (``від ста до двохсот п'ятдесяти``), large size (
 більше разів``). Article 165-1 of the Code of Administrative Offences is a
 control case: ``не перевищує трьохсот`` against ``більше трьохсот``.
 
-Only these three articles are read, and only lines that count tax-free
-minimums. A condition line must match one known wording, or the build
-stops. Of the sanction lines only the fines of article 51 are stored.
+Article 289 of the Criminal Code repeats the meeting at two hundred fifty
+inside its own parts two and three.
+
+Every mention of the tax-free minimum in both codes is classified. A
+sanction line, a line that names a fine, and the articles that only set
+fine sizes are counted and not read. Every other mention must match one
+known wording of a value condition, or the build stops. The conditions
+are then compared inside each article: a closed high end that equals a
+closed low end is a meeting, a closed high end that equals a strict low
+end is a clean cut.
 """
 
 from __future__ import annotations
@@ -47,9 +54,11 @@ ACTS = [
         "editionDate": "2026-11-28",
         "sourceSha256": "eb134ee0ddcfbbf2c7dc6dbfc50c2d7ab06377df36506bbe954c23a2fa3d8d61",
         "articles": 566,
-        "scope": {"185": "theft"},
+        "scope": {"185": "note", "289": "vehicle"},
     },
 ]
+
+SURVEY_KINDS = ("sanction", "fine", "rate", "cap", "band", "atLeast", "above")
 
 HEADING_RE = re.compile(r"^###### Стаття\s+(\d+(?:\s*-\s*\d+)*)\.?\s*(.*)$")
 SECTION_RE = re.compile(r"^#{1,5}\s+\S")
@@ -57,27 +66,61 @@ PART_RE = re.compile(r"^(\d+)\\\.(?:\s|$)")
 LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
 MINIMUM_STEM = "неоподатковуван"
+SUBSISTENCE_STEM = "прожитков"
+UNIT_STEMS = {MINIMUM_STEM: "taxFreeMinimum", SUBSISTENCE_STEM: "subsistenceMinimum"}
 SANCTION_STARTS = ("тягне", "тягнуть", "карається", "караються")
-NUMBER_WORDS = {
-    "0,5": (1, 2),
-    "однієї": (1, 1),
-    "двох": (2, 1),
-    "п'ятдесяти": (50, 1),
-    "п'ятдесят": (50, 1),
-    "ста": (100, 1),
-    "двохсот": (200, 1),
-    "двісті": (200, 1),
-    "трьохсот": (300, 1),
-    "шестисот": (600, 1),
-    "шістсот": (600, 1),
+UNITS = {
+    "один": 1, "одна": 1, "одну": 1, "одного": 1, "однієї": 1, "одному": 1,
+    "два": 2, "дві": 2, "двох": 2,
+    "три": 3, "трьох": 3,
+    "чотири": 4, "чотирьох": 4,
+    "п'ять": 5, "п'яти": 5, "п'ятьом": 5,
+    "шість": 6, "шести": 6,
+    "сім": 7, "семи": 7,
+    "вісім": 8, "восьми": 8,
+    "дев'ять": 9, "дев'яти": 9,
+    "десять": 10, "десяти": 10,
+    "одинадцять": 11, "одинадцяти": 11,
+    "дванадцять": 12, "дванадцяти": 12,
+    "тринадцять": 13, "тринадцяти": 13,
+    "чотирнадцять": 14, "чотирнадцяти": 14,
+    "п'ятнадцять": 15, "п'ятнадцяти": 15,
+    "шістнадцять": 16, "шістнадцяти": 16,
+    "сімнадцять": 17, "сімнадцяти": 17,
+    "вісімнадцять": 18, "вісімнадцяти": 18,
+    "дев'ятнадцять": 19, "дев'ятнадцяти": 19,
+    "двадцять": 20, "двадцяти": 20,
+    "тридцять": 30, "тридцяти": 30,
+    "сорок": 40, "сорока": 40,
+    "п'ятдесят": 50, "п'ятдесяти": 50,
+    "шістдесят": 60, "шістдесяти": 60,
+    "сімдесят": 70, "сімдесяти": 70,
+    "вісімдесят": 80, "вісімдесяти": 80,
+    "дев'яносто": 90, "дев'яноста": 90,
+    "сто": 100, "ста": 100,
+    "двісті": 200, "двохсот": 200,
+    "триста": 300, "трьохсот": 300,
+    "чотириста": 400, "чотирьохсот": 400,
+    "п'ятсот": 500, "п'ятисот": 500,
+    "шістсот": 600, "шестисот": 600,
+    "сімсот": 700, "семисот": 700,
+    "вісімсот": 800, "восьмисот": 800,
+    "дев'ятсот": 900, "дев'ятисот": 900,
 }
-THOUSAND_WORD = "тисячі"
+SCALES = {
+    "тисяча": 1000, "тисячу": 1000, "тисячі": 1000, "тисяч": 1000,
+    "мільйон": 1000000, "мільйони": 1000000, "мільйонів": 1000000,
+}
+DECIMAL_RE = re.compile(r"^(\d+),(\d+)$")
+DIGITS_RE = re.compile(r"^\d+$")
+FILLER = {"установлений", "встановлений", "установлених", "встановлених", "законодавством", "законом", "рівень"}
+EXCEED = {"перевищує", "перевищують"}
+JOINERS = {"і", "чи", "або", "та"}
+FINE_STEM = "штраф"
+FINE_ARTICLES = {"criminal": {"53", "96-7"}}
 NUM = r"([0-9а-яіїєґ', ]+?)"
-CAP_RE = re.compile(rf"не перевищує {NUM} {MINIMUM_STEM}")
-BAND_RE = re.compile(rf"(?:становить|на суму) від {NUM} до {NUM} {MINIMUM_STEM}")
-ABOVE_RE = re.compile(rf"у сумі більше {NUM} {MINIMUM_STEM}")
-AT_LEAST_RE = re.compile(rf"яка в {NUM} і більше разів перевищує {MINIMUM_STEM}")
 FINE_RE = re.compile(rf"штрафу від {NUM} до {NUM} {MINIMUM_STEM}")
+TERM_RE = re.compile(rf"позбавленням волі на строк від {NUM} до {NUM} років")
 
 
 class ParseError(ValueError):
@@ -122,26 +165,119 @@ def soften(line: str) -> str:
 
 
 
+def is_number_word(word: str) -> bool:
+    return (
+        word in UNITS
+        or word in SCALES
+        or DECIMAL_RE.match(word) is not None
+        or DIGITS_RE.match(word) is not None
+    )
+
+
 def number_of(phrase: str) -> tuple[int, int]:
     words = phrase.split()
     if not words:
         raise ParseError("empty number")
+    decimal = DECIMAL_RE.match(words[0])
+    if decimal:
+        if len(words) != 1:
+            raise ParseError(f"decimal inside a compound number: {phrase}")
+        num = int(decimal.group(1) + decimal.group(2))
+        den = 10 ** len(decimal.group(2))
+        shared = math.gcd(num, den)
+        return (num // shared, den // shared)
+    if DIGITS_RE.match(words[0]):
+        if len(words) != 1:
+            raise ParseError(f"digits inside a compound number: {phrase}")
+        return (int(words[0]), 1)
     total = 0
+    current = 0
     for word in words:
-        if word == THOUSAND_WORD:
-            if total == 0:
-                raise ParseError(f"thousand without a count: {phrase}")
-            total *= 1000
-            continue
-        value = NUMBER_WORDS.get(word)
-        if value is None:
+        if word in SCALES:
+            total += (current if current else 1) * SCALES[word]
+            current = 0
+        elif word in UNITS:
+            current += UNITS[word]
+        else:
             raise ParseError(f"number word: {word}")
-        if value[1] != 1:
-            if len(words) != 1:
-                raise ParseError(f"fraction inside a compound number: {phrase}")
-            return value
-        total += value[0]
-    return (total, 1)
+    return (total + current, 1)
+
+
+def take_number(tokens: list[str]) -> tuple[list[str], str]:
+    """Split off the longest run of number words at the end of ``tokens``."""
+    cut = len(tokens)
+    while cut > 0 and is_number_word(tokens[cut - 1]):
+        cut -= 1
+    return tokens[:cut], " ".join(tokens[cut:])
+
+
+def classify_mention(tokens: list[str]) -> dict:
+    """Classify the words that end just before one mention of the minimum."""
+    while tokens and tokens[-1] in FILLER:
+        tokens = tokens[:-1]
+    if tokens and tokens[-1] in EXCEED and "разів" in tokens[-4:-1] and "більше" in tokens[-4:-1]:
+        middle = [item for item in tokens[-4:-1] if item not in ("разів", "більше")]
+        if len(middle) != 1 or middle[0] not in JOINERS:
+            raise ParseError(f"times wording: {' '.join(tokens[-6:])}")
+        before, phrase = take_number(tokens[:-4])
+        if not phrase or not before or before[-1] not in ("у", "в"):
+            raise ParseError(f"times wording without a number: {' '.join(tokens[-7:])}")
+        return {"kind": "atLeast", "low": frac_dict(number_of(phrase)), "lowPhrase": phrase}
+    if tokens[-2:] == ["та", "більше"]:
+        before, phrase = take_number(tokens[:-2])
+        if not phrase or not before or before[-1] != "становить":
+            raise ParseError(f"and-more wording: {' '.join(tokens[-6:])}")
+        return {"kind": "atLeast", "low": frac_dict(number_of(phrase)), "lowPhrase": phrase}
+    before, phrase = take_number(tokens)
+    if not phrase:
+        raise ParseError(f"mention without a number: {' '.join(tokens[-6:])}")
+    if before and before[-1] == "до":
+        earlier, low_phrase = take_number(before[:-1])
+        if not low_phrase or not earlier or earlier[-1] != "від":
+            raise ParseError(f"upper end without a lower end: {' '.join(tokens[-8:])}")
+        return {
+            "kind": "band",
+            "low": frac_dict(number_of(low_phrase)),
+            "high": frac_dict(number_of(phrase)),
+            "lowPhrase": low_phrase,
+            "highPhrase": phrase,
+        }
+    if before[-2:] in (["не", "перевищує"], ["не", "більше"]):
+        return {"kind": "cap", "high": frac_dict(number_of(phrase)), "highPhrase": phrase}
+    if before[-3:] == ["більше", "ніж", "на"]:
+        before = before[:-2]
+    if before and before[-1] in ("перевищує", "більше", "понад"):
+        return {"kind": "above", "low": frac_dict(number_of(phrase)), "lowPhrase": phrase}
+    raise ParseError(f"unknown wording: {' '.join(tokens[-8:])}")
+
+
+def survey_line(soft: str, act: str, article: str) -> list[dict]:
+    """Every mention of the minimum on one softened line, classified.
+
+    A line that names a fine, and the articles that only set fine sizes,
+    are counted and not read: a fine is not a value threshold.
+    """
+    tokens = soft.split()
+    spots = [
+        (index, unit)
+        for index, token in enumerate(tokens)
+        for stem, unit in UNIT_STEMS.items()
+        if token.startswith(stem)
+    ]
+    if not spots:
+        return []
+    if any(token.startswith(FINE_STEM) for token in tokens) or article in FINE_ARTICLES.get(act, set()):
+        return [{"kind": "fine"} for _spot in spots]
+    if any(token.startswith("дорівню") for token in tokens):
+        return [{"kind": "rate"} for _spot in spots]
+    found = []
+    start = 0
+    for spot, unit in spots:
+        item = classify_mention(tokens[start:spot])
+        item["unit"] = unit
+        found.append(item)
+        start = spot + 1
+    return found
 
 
 def frac_dict(frac: tuple[int, int]) -> dict[str, int]:
@@ -151,64 +287,55 @@ def frac_dict(frac: tuple[int, int]) -> dict[str, int]:
     return {"num": num, "den": den}
 
 
-def rules_in(soft: str) -> list[dict]:
-    """Records of one softened line that counts tax-free minimums."""
-    if MINIMUM_STEM not in soft:
-        return []
+def rules_in(soft: str, act: str, article: str, subject: str) -> list[dict]:
+    """Records of one softened line of an article this slice turns into functions."""
     if soft.startswith(SANCTION_STARTS):
-        fine = FINE_RE.search(soft)
-        if fine is None:
-            return []
-        low, high = number_of(fine.group(1)), number_of(fine.group(2))
-        return [
-            {
-                "kind": "fineBand",
-                "low": frac_dict(low),
-                "high": frac_dict(high),
-                "lowPhrase": fine.group(1),
-                "highPhrase": fine.group(2),
-            }
-        ]
+        if subject == "theft":
+            fine = FINE_RE.search(soft)
+            if fine is None:
+                raise ParseError("sanction line without a fine band")
+            return [
+                {
+                    "kind": "fineBand",
+                    "low": frac_dict(number_of(fine.group(1))),
+                    "high": frac_dict(number_of(fine.group(2))),
+                    "lowPhrase": fine.group(1),
+                    "highPhrase": fine.group(2),
+                }
+            ]
+        if subject == "vehicle":
+            term = TERM_RE.search(soft)
+            if term is None:
+                return []
+            return [
+                {
+                    "kind": "termBand",
+                    "low": frac_dict(number_of(term.group(1))),
+                    "high": frac_dict(number_of(term.group(2))),
+                    "lowPhrase": term.group(1),
+                    "highPhrase": term.group(2),
+                }
+            ]
+        return []
     found: list[dict] = []
-    for match in BAND_RE.finditer(soft):
-        found.append(
-            {
-                "kind": "band",
-                "low": frac_dict(number_of(match.group(1))),
-                "high": frac_dict(number_of(match.group(2))),
-                "lowPhrase": match.group(1),
-                "highPhrase": match.group(2),
-            }
-        )
-    for match in CAP_RE.finditer(soft):
-        found.append(
-            {"kind": "cap", "high": frac_dict(number_of(match.group(1))), "highPhrase": match.group(1)}
-        )
-    for match in ABOVE_RE.finditer(soft):
-        found.append(
-            {
-                "kind": "floor",
-                "strict": True,
-                "low": frac_dict(number_of(match.group(1))),
-                "lowPhrase": match.group(1),
-            }
-        )
-    for match in AT_LEAST_RE.finditer(soft):
-        found.append(
-            {
-                "kind": "floor",
-                "strict": False,
-                "low": frac_dict(number_of(match.group(1))),
-                "lowPhrase": match.group(1),
-            }
-        )
-    if len(found) != 1:
-        raise ParseError(f"condition line with {len(found)} known wordings")
+    for item in survey_line(soft, act, article):
+        if item["kind"] in ("fine", "rate"):
+            raise ParseError("a fine or a rate inside an article read for value thresholds")
+        record = dict(item)
+        if item["kind"] == "above":
+            record["kind"] = "floor"
+            record["strict"] = True
+        elif item["kind"] == "atLeast":
+            record["kind"] = "floor"
+            record["strict"] = False
+        found.append(record)
     return found
 
 
 def walk(lines: list[str], spec: dict) -> dict:
     records: list[dict] = []
+    conditions: list[dict] = []
+    survey = {kind: 0 for kind in SURVEY_KINDS}
     article: dict | None = None
     seen: dict[tuple[int, ...], int] = defaultdict(int)
     headings = 0
@@ -246,20 +373,40 @@ def walk(lines: list[str], spec: dict) -> dict:
         part = PART_RE.match(line)
         if part:
             article["part"] = int(part.group(1))
-        if article["article"] not in spec["scope"]:
-            continue
         soft = soften(line)
         if not soft:
             continue
+        where = {
+            "act": spec["act"],
+            "article": article["article"],
+            "key": list(article["key"]),
+            "code": article["code"],
+            "headingOrdinal": article["headingOrdinal"],
+            "part": article["part"],
+            "line": line_no,
+            "excluded": article["excluded"],
+        }
         try:
-            found = rules_in(soft)
+            if soft.startswith(SANCTION_STARTS):
+                survey["sanction"] += sum(
+                    1 for token in soft.split() if token.startswith(tuple(UNIT_STEMS))
+                )
+            else:
+                for item in survey_line(soft, spec["act"], article["article"]):
+                    survey[item["kind"]] += 1
+                    if item["kind"] in ("fine", "rate"):
+                        continue
+                    condition = dict(where)
+                    condition.update(item)
+                    conditions.append(condition)
+            if article["article"] not in spec["scope"]:
+                continue
+            found = rules_in(soft, spec["act"], article["article"], spec["scope"][article["article"]])
         except ParseError as exc:
             raise ParseError(
                 f"{spec['act']} line {line_no} article {article['article']}: {exc}"
             ) from exc
         for item in found:
-            if item["kind"] == "fineBand" and spec["scope"][article["article"]] != "theft":
-                continue
             record = {
                 "act": spec["act"],
                 "article": article["article"],
@@ -282,7 +429,47 @@ def walk(lines: list[str], spec: dict) -> dict:
         group.sort(key=lambda item: item["line"])
         for index, record in enumerate(group, 1):
             record["index"] = index
-    return {"records": records, "headings": headings}
+    by_article: dict[tuple[int, int], int] = defaultdict(int)
+    for condition in conditions:
+        by_article[(condition["code"], condition["headingOrdinal"])] += 1
+        condition["index"] = by_article[(condition["code"], condition["headingOrdinal"])]
+    return {"records": records, "conditions": conditions, "survey": survey, "headings": headings}
+
+
+def ends_of(condition: dict) -> tuple[tuple | None, tuple | None]:
+    """Low and high end of a condition as ``(closed, num, den)``, or ``None``."""
+    kind = condition["kind"]
+    low = pair(condition.get("low"))
+    high = pair(condition.get("high"))
+    if kind == "cap":
+        return None, (True, *high)
+    if kind == "band":
+        return (True, *low), (True, *high)
+    if kind == "atLeast":
+        return (True, *low), None
+    if kind == "above":
+        return (False, *low), None
+    raise ParseError(f"condition kind {kind}")
+
+
+def pairs_where(conditions: list[dict], low_closed: bool) -> list[list]:
+    found = []
+    for first in conditions:
+        high = ends_of(first)[1]
+        if high is None:
+            continue
+        for second in conditions:
+            if (first["act"], first["code"], first["headingOrdinal"], first["unit"]) != (
+                second["act"],
+                second["code"],
+                second["headingOrdinal"],
+                second["unit"],
+            ):
+                continue
+            low = ends_of(second)[0]
+            if low is not None and low[0] == low_closed and low[1:] == high[1:]:
+                found.append([first["act"], first["line"], second["line"]])
+    return found
 
 
 def git_head(path: Path) -> str:
@@ -353,8 +540,28 @@ EXPECTED = [
     ("criminal", 5178, "185", "band", (100, 1), (250, 1), None),
     ("criminal", 5181, "185", "floor", (250, 1), None, False),
     ("criminal", 5184, "185", "floor", (600, 1), None, False),
+    ("criminal", 8115, "289", "band", (100, 1), (250, 1), None),
+    ("criminal", 8118, "289", "termBand", (5, 1), (8, 1), None),
+    ("criminal", 8121, "289", "floor", (250, 1), None, False),
+    ("criminal", 8124, "289", "termBand", (8, 1), (12, 1), None),
 ]
-EXPECTED_COUNTS = {"cap": 2, "band": 2, "fineBand": 4, "floor": 3}
+EXPECTED_COUNTS = {"cap": 2, "band": 3, "fineBand": 4, "termBand": 2, "floor": 4}
+EXPECTED_SURVEY = {
+    "administrativeOffenses": {
+        "sanction": 1229, "fine": 49, "rate": 0, "cap": 7, "band": 2, "atLeast": 11, "above": 4,
+    },
+    "criminal": {
+        "sanction": 317, "fine": 30, "rate": 0, "cap": 0, "band": 3, "atLeast": 81, "above": 11,
+    },
+}
+EXPECTED_MEETINGS = [
+    ["administrativeOffenses", 1746, 1752],
+    ["criminal", 5178, 5181],
+    ["criminal", 8115, 8121],
+]
+EXPECTED_CUTS = [["administrativeOffenses", 6603, 6609], ["criminal", 10287, 10293]]
+EXPECTED_CONDITIONS = 119
+EXPECTED_SUBSISTENCE = 6
 
 
 def check_corpus(data: dict) -> None:
@@ -366,13 +573,26 @@ def check_corpus(data: dict) -> None:
         raise ParseError(f"length {len(got)} != {len(EXPECTED)}")
     if data["counts"] != EXPECTED_COUNTS:
         raise ParseError(f"counts {data['counts']}")
+    if data["survey"] != EXPECTED_SURVEY:
+        raise ParseError(f"survey {data['survey']}")
+    if len(data["conditions"]) != EXPECTED_CONDITIONS:
+        raise ParseError(f"conditions {len(data['conditions'])}")
+    subsistence = [item for item in data["conditions"] if item["unit"] == "subsistenceMinimum"]
+    if len(subsistence) != EXPECTED_SUBSISTENCE:
+        raise ParseError(f"subsistence conditions {len(subsistence)}")
+    if data["closedMeetings"] != EXPECTED_MEETINGS:
+        raise ParseError(f"closed meetings {data['closedMeetings']}")
+    if data["cleanCuts"] != EXPECTED_CUTS:
+        raise ParseError(f"clean cuts {data['cleanCuts']}")
+    if any(record["excluded"] for record in data["conditions"]):
+        raise ParseError("condition under an excluded heading")
     if any(record["excluded"] for record in data["records"]):
         raise ParseError("record under an excluded heading")
 
 
 def self_test() -> None:
-    def parse(text: str) -> list[dict]:
-        return rules_in(soften(text))
+    def parse(text: str, subject: str = "note", article: str = "185") -> list[dict]:
+        return rules_in(soften(text), "criminal", article, subject)
 
     first = parse(
         "Дрібне викрадення чужого майна, якщо вартість такого майна на момент вчинення "
@@ -388,10 +608,18 @@ def self_test() -> None:
         raise ParseError(f"part two {second}")
     fine = parse(
         "тягне за собою накладення штрафу від п’ятдесяти до ста неоподатковуваних мінімумів "
-        "доходів громадян або громадські роботи на строк від двадцяти до тридцяти годин"
+        "доходів громадян або громадські роботи на строк від двадцяти до тридцяти годин",
+        "theft",
     )
     if len(fine) != 1 or fine[0]["kind"] != "fineBand" or pair(fine[0]["high"]) != (100, 1):
         raise ParseError(f"fine {fine}")
+    term = parse(
+        "караються позбавленням волі на строк від восьми до дванадцяти років з конфіскацією майна або без такої;",
+        "vehicle",
+        "289",
+    )
+    if len(term) != 1 or pair(term[0]["low"]) != (8, 1) or pair(term[0]["high"]) != (12, 1):
+        raise ParseError(f"term {term}")
     significant = parse(
         "2\\. значна шкода визнається із врахуванням матеріального становища потерпілого та якщо йому "
         "спричинені збитки на суму від ста до двохсот п’ятдесяти неоподатковуваних мінімумів доходів громадян."
@@ -407,19 +635,40 @@ def self_test() -> None:
     above = parse("Несплата єдиного внеску у сумі більше трьохсот неоподатковуваних мінімумів доходів громадян -")
     if len(above) != 1 or not above[0]["strict"] or pair(above[0]["low"]) != (300, 1):
         raise ParseError(f"above {above}")
+    three = survey_line(
+        soften(
+            "у значному розмірі, якщо її розмір у двадцять і більше разів перевищує неоподатковуваний мінімум, "
+            "у великому - у двісті і більше разів перевищує неоподатковуваний мінімум, "
+            "в особливо великому - у тисячу і більше разів перевищує неоподатковуваний мінімум"
+        ),
+        "criminal",
+        "176",
+    )
+    if [pair(item["low"]) for item in three] != [(20, 1), (200, 1), (1000, 1)]:
+        raise ParseError(f"three floors {three}")
     if parse("1\\. Таємне викрадення чужого майна (крадіжка) -"):
         raise ParseError("a line without minimums was read")
-    if parse("карається штрафом від однієї тисячі до трьох тисяч неоподатковуваних мінімумів доходів громадян"):
-        raise ParseError("a criminal fine was read as a threshold")
+    counted = survey_line(
+        soften("якщо розмір штрафу не перевищує трьох неоподатковуваних мінімумів доходів громадян"),
+        "administrativeOffenses",
+        "258",
+    )
+    if counted != [{"kind": "fine"}]:
+        raise ParseError(f"a fine was read as a value {counted}")
     for phrase in (
-        "якщо вартість перевищує два неоподатковувані мінімуми доходів громадян",
-        "якщо вартість не перевищує сорока неоподатковуваних мінімумів доходів громадян",
+        "якщо вартість близько двох неоподатковуваних мінімумів доходів громадян",
+        "якщо вартість до двох неоподатковуваних мінімумів доходів громадян",
+        "якщо вартість перевищує кілька неоподатковуваних мінімумів доходів громадян",
     ):
         try:
             parse(phrase)
         except ParseError:
             continue
         raise ParseError(f"unknown wording was accepted: {phrase}")
+    if number_of("двохсот п'ятдесяти") != (250, 1) or number_of("сто вісімдесят тисяч") != (180000, 1):
+        raise ParseError("number_of")
+    if number_of("тисячу") != (1000, 1) or number_of("0,06") != (3, 50):
+        raise ParseError("number_of scale or decimal")
     if code_of((51,)) != 510000 or code_of((165, 1)) != 1650100 or code_of((185,)) != 1850000:
         raise ParseError("code_of")
 
@@ -427,7 +676,7 @@ def self_test() -> None:
 def counts_of(records: list[dict]) -> dict[str, int]:
     return {
         kind: sum(1 for record in records if record["kind"] == kind)
-        for kind in ("cap", "band", "fineBand", "floor")
+        for kind in ("cap", "band", "fineBand", "termBand", "floor")
     }
 
 
@@ -472,6 +721,37 @@ def emit_band(record: dict) -> str:
     return "  { " + ", ".join(fields) + " },"
 
 
+def emit_term(record: dict) -> str:
+    fields = emit_common(record) + [
+        f"low := {lean_frac(record['low'])}",
+        f"high := {lean_frac(record['high'])}",
+        f"excluded := {lean_bool(record['excluded'])}",
+    ]
+    return "  { " + ", ".join(fields) + " },"
+
+
+def lean_end(end: tuple | None) -> str:
+    if end is None:
+        return "End.none"
+    name = "closed" if end[0] else "strict"
+    return f"End.{name} {{ num := {end[1]}, den := {end[2]} }}"
+
+
+def emit_condition(record: dict) -> str:
+    low, high = ends_of(record)
+    fields = emit_common(record) + [
+        f"unit := MoneyUnit.{record['unit']}",
+        f"low := {lean_end(low)}",
+        f"high := {lean_end(high)}",
+        f"excluded := {lean_bool(record['excluded'])}",
+    ]
+    return "  { " + ", ".join(fields) + " },"
+
+
+def lean_pairs(pairs: list[list]) -> str:
+    return "[" + ", ".join(f"(Act.{act}, {first}, {second})" for act, first, second in pairs) + "]"
+
+
 def emit_floor(record: dict) -> str:
     fields = emit_common(record) + [
         f"low := {lean_frac(record['low'])}",
@@ -500,6 +780,7 @@ def emit_lean(data: dict) -> str:
     caps = [record for record in records if record["kind"] == "cap"]
     bands = [record for record in records if record["kind"] in ("band", "fineBand")]
     floors = [record for record in records if record["kind"] == "floor"]
+    terms = [record for record in records if record["kind"] == "termBand"]
     counts = data["counts"]
     ao, cr = "administrativeOffenses", "criminal"
     lines = [
@@ -518,16 +799,33 @@ def emit_lean(data: dict) -> str:
     lines += emit_list("caps", "Cap", [emit_cap(record) for record in caps])
     lines += emit_list("bands", "Band", [emit_band(record) for record in bands])
     lines += emit_list("floors", "Floor", [emit_floor(record) for record in floors])
+    lines += emit_list("termBands", "TermBand", [emit_term(record) for record in terms])
+    lines += emit_list(
+        "conditions", "Condition", [emit_condition(record) for record in data["conditions"]]
+    )
     lines += [
         "theorem caps_ok : capsOk caps = true := by decide",
         "theorem bands_ok : bandsOk bands = true := by decide",
         "theorem floors_ok : floorsOk floors = true := by decide",
+        "theorem term_bands_ok : termBandsOk termBands = true := by decide",
+        "theorem conditions_ok : conditionsOk conditions = true := by decide",
         "",
         f"theorem cap_count : caps.length = {counts['cap']} := rfl",
         f"theorem band_count : bands.length = {counts['band'] + counts['fineBand']} := rfl",
         "theorem fine_band_count :",
         f"    (bands.filter (·.fine)).length = {counts['fineBand']} := by decide",
         f"theorem floor_count : floors.length = {counts['floor']} := rfl",
+        f"theorem term_band_count : termBands.length = {counts['termBand']} := rfl",
+        f"theorem condition_count : conditions.length = {len(data['conditions'])} := rfl",
+        "",
+        "/-- Among all stored value conditions of the two codes, these are the only pairs",
+        "of one article whose closed ends meet at one number. -/",
+        "theorem closed_meetings :",
+        f"    closedMeetings conditions = {lean_pairs(data['closedMeetings'])} := by decide",
+        "",
+        "/-- The only pairs of one article cut at one number by a closed and a strict end. -/",
+        "theorem clean_cuts :",
+        f"    cleanCuts conditions = {lean_pairs(data['cleanCuts'])} := by decide",
         "",
         "/-- The numbers inside `pettyFirst` and `pettySecond` are the stored lines of article 51. -/",
         "theorem petty_parts_are_stored :",
@@ -582,6 +880,69 @@ def emit_lean(data: dict) -> str:
         + stored("floors", cr, 1850000, 5184, ["Frac.eq item.low (whole 600)", "!item.strict"])
         + " := by decide",
         "",
+        "/-- The numbers inside `vehicleSecond` and `vehicleThird`, and the prison terms of",
+        "parts two and three, are the stored lines of article 289. -/",
+        "theorem vehicle_parts_are_stored :",
+        "    "
+        + stored(
+            "bands",
+            cr,
+            2890000,
+            8115,
+            ["Frac.eq item.low (whole 100)", "Frac.eq item.high (whole 250)", "!item.fine"],
+        )
+        + " ∧",
+        "      "
+        + stored("floors", cr, 2890000, 8121, ["Frac.eq item.low (whole 250)", "!item.strict"])
+        + " ∧",
+        "      "
+        + stored(
+            "termBands", cr, 2890000, 8118, ["Frac.eq item.low (whole 5)", "Frac.eq item.high (whole 8)"]
+        )
+        + " ∧",
+        "      "
+        + stored(
+            "termBands", cr, 2890000, 8124, ["Frac.eq item.low (whole 8)", "Frac.eq item.high (whole 12)"]
+        )
+        + " := by decide",
+        "",
+        "/-- The number inside `giftUpTo` and `giftAbove` is stored once in each code. -/",
+        "theorem gift_parts_are_stored :",
+        "    conditions.any (fun item => (item.act == Act.administrativeOffenses) &&",
+        "      decide (item.code = 2121000) && decide (item.line = 11043) &&",
+        "      (item.high == End.closed { num := 3, den := 50 })) = true ∧",
+        "      conditions.any (fun item => (item.act == Act.criminal) &&",
+        "        decide (item.code = 1600000) && decide (item.line = 4701) &&",
+        "        (item.low == End.strict { num := 3, den := 50 })) = true := by decide",
+        "",
+        "/-- The numbers inside the declaration functions are stored: article 172-6 of the Code",
+        "of Administrative Offences and parts one and two of article 366-2 of the Criminal Code,",
+        "all in subsistence minimums. -/",
+        "theorem declaration_parts_are_stored :",
+        "    conditions.any (fun item => (item.act == Act.administrativeOffenses) &&",
+        "      (item.unit == MoneyUnit.subsistenceMinimum) &&",
+        "      decide (item.code = 1720600) && decide (item.line = 7704) &&",
+        "      (item.low == End.closed (whole 150)) && (item.high == End.closed (whole 750))) = true ∧",
+        "      conditions.any (fun item => (item.act == Act.criminal) &&",
+        "        (item.unit == MoneyUnit.subsistenceMinimum) &&",
+        "        decide (item.code = 3660200) && decide (item.line = 10287) &&",
+        "        (item.low == End.closed (whole 750)) && (item.high == End.closed (whole 2500))) = true ∧",
+        "      conditions.any (fun item => (item.act == Act.criminal) &&",
+        "        (item.unit == MoneyUnit.subsistenceMinimum) &&",
+        "        decide (item.code = 3660200) && decide (item.line = 10293) &&",
+        "        (item.low == End.strict (whole 2500))) = true := by decide",
+        "",
+        "/-- The number inside `betUpTo` and `betAbove` is stored once in each code. -/",
+        "theorem bet_parts_are_stored :",
+        "    conditions.any (fun item => (item.act == Act.administrativeOffenses) &&",
+        "      (item.unit == MoneyUnit.subsistenceMinimum) &&",
+        "      decide (item.code = 1720901) && decide (item.line = 7803) &&",
+        "      (item.high == End.closed (whole 20))) = true ∧",
+        "      conditions.any (fun item => (item.act == Act.criminal) &&",
+        "        (item.unit == MoneyUnit.subsistenceMinimum) &&",
+        "        decide (item.code = 3690300) && decide (item.line = 10569) &&",
+        "        (item.low == End.strict (whole 20))) = true := by decide",
+        "",
         "/-- The numbers inside `unpaidUpTo` and `unpaidAbove` are the stored lines of article 165-1. -/",
         "theorem unpaid_parts_are_stored :",
         "    " + stored("caps", ao, 1650100, 6603, ["Frac.eq item.high (whole 300)"]) + " ∧",
@@ -602,6 +963,8 @@ def build(corpus: Path, skeleton: Path) -> dict:
     if git_head(skeleton) != SKELETON_COMMIT:
         raise SystemExit("skeleton HEAD is not the pinned commit")
     records: list[dict] = []
+    conditions: list[dict] = []
+    survey: dict[str, dict[str, int]] = {}
     acts = []
     for spec in ACTS:
         act = corpus / "acts" / spec["nreg"]
@@ -613,8 +976,12 @@ def build(corpus: Path, skeleton: Path) -> dict:
             raise SystemExit(f"{spec['nreg']} meta.json does not match the pin")
         text_path = act / "text.md"
         parsed = walk(text_path.read_text(encoding="utf-8").splitlines(), spec)
-        check_against_skeleton(parsed["records"], skeleton_groups(skeleton, spec))
+        check_against_skeleton(
+            parsed["records"] + parsed["conditions"], skeleton_groups(skeleton, spec)
+        )
         records.extend(parsed["records"])
+        conditions.extend(parsed["conditions"])
+        survey[spec["act"]] = parsed["survey"]
         acts.append(
             {
                 "act": spec["act"],
@@ -628,9 +995,13 @@ def build(corpus: Path, skeleton: Path) -> dict:
     data = {
         "corpusCommit": CORPUS_COMMIT,
         "skeletonCommit": SKELETON_COMMIT,
-        "unit": "taxFreeMinimum",
+        "units": ["taxFreeMinimum", "subsistenceMinimum"],
         "acts": acts,
         "records": records,
+        "conditions": conditions,
+        "survey": survey,
+        "closedMeetings": pairs_where(conditions, True),
+        "cleanCuts": pairs_where(conditions, False),
     }
     data["counts"] = counts_of(records)
     check_corpus(data)
@@ -652,6 +1023,9 @@ def main() -> None:
     data = build(corpus, skeleton)
     write_outputs(data)
     print(data["counts"])
+    print(data["survey"])
+    print("closed meetings", data["closedMeetings"])
+    print("clean cuts", data["cleanCuts"])
     for record in data["records"]:
         print(
             f"{record['act']} L{record['line']} art {record['article']} {record['kind']} "

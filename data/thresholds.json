@@ -1,7 +1,10 @@
 {
   "corpusCommit": "736055ecb1cecf8a1a739a04ae59545ebcbd44fd",
   "skeletonCommit": "19efb0127dc0829e390e164e9a661e62ed630a57",
-  "unit": "taxFreeMinimum",
+  "units": [
+    "taxFreeMinimum",
+    "subsistenceMinimum"
+  ],
   "acts": [
     {
       "act": "administrativeOffenses",
@@ -39,6 +42,7 @@
         "den": 2
       },
       "highPhrase": "0,5",
+      "unit": "taxFreeMinimum",
       "index": 1
     },
     {
@@ -89,6 +93,7 @@
       },
       "lowPhrase": "0,5",
       "highPhrase": "двох",
+      "unit": "taxFreeMinimum",
       "index": 1
     },
     {
@@ -185,6 +190,7 @@
         "den": 1
       },
       "highPhrase": "трьохсот",
+      "unit": "taxFreeMinimum",
       "index": 1
     },
     {
@@ -201,12 +207,13 @@
       "excluded": false,
       "subject": "control",
       "kind": "floor",
-      "strict": true,
       "low": {
         "num": 300,
         "den": 1
       },
       "lowPhrase": "трьохсот",
+      "unit": "taxFreeMinimum",
+      "strict": true,
       "index": 1
     },
     {
@@ -220,7 +227,7 @@
       "part": 2,
       "line": 5178,
       "excluded": false,
-      "subject": "theft",
+      "subject": "note",
       "kind": "band",
       "low": {
         "num": 100,
@@ -232,6 +239,7 @@
       },
       "lowPhrase": "ста",
       "highPhrase": "двохсот п'ятдесяти",
+      "unit": "taxFreeMinimum",
       "index": 1
     },
     {
@@ -245,14 +253,15 @@
       "part": 3,
       "line": 5181,
       "excluded": false,
-      "subject": "theft",
+      "subject": "note",
       "kind": "floor",
-      "strict": false,
       "low": {
         "num": 250,
         "den": 1
       },
       "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "strict": false,
       "index": 1
     },
     {
@@ -266,21 +275,2637 @@
       "part": 4,
       "line": 5184,
       "excluded": false,
-      "subject": "theft",
+      "subject": "note",
       "kind": "floor",
-      "strict": false,
       "low": {
         "num": 600,
         "den": 1
       },
       "lowPhrase": "шістсот",
+      "unit": "taxFreeMinimum",
+      "strict": false,
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 8115,
+      "excluded": false,
+      "subject": "vehicle",
+      "kind": "band",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "high": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "ста",
+      "highPhrase": "двохсот п'ятдесяти",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 8118,
+      "excluded": false,
+      "subject": "vehicle",
+      "kind": "termBand",
+      "low": {
+        "num": 5,
+        "den": 1
+      },
+      "high": {
+        "num": 8,
+        "den": 1
+      },
+      "lowPhrase": "п'яти",
+      "highPhrase": "восьми",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 8121,
+      "excluded": false,
+      "subject": "vehicle",
+      "kind": "floor",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "strict": false,
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 8124,
+      "excluded": false,
+      "subject": "vehicle",
+      "kind": "termBand",
+      "low": {
+        "num": 8,
+        "den": 1
+      },
+      "high": {
+        "num": 12,
+        "den": 1
+      },
+      "lowPhrase": "восьми",
+      "highPhrase": "дванадцяти",
       "index": 2
     }
   ],
+  "conditions": [
+    {
+      "act": "administrativeOffenses",
+      "article": "40",
+      "key": [
+        40
+      ],
+      "code": 400000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1371,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 2,
+        "den": 1
+      },
+      "highPhrase": "двох",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "40",
+      "key": [
+        40
+      ],
+      "code": 400000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1374,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 1,
+        "den": 1
+      },
+      "highPhrase": "одного",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1746,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 1,
+        "den": 2
+      },
+      "highPhrase": "0,5",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "51",
+      "key": [
+        51
+      ],
+      "code": 510000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 1752,
+      "excluded": false,
+      "kind": "band",
+      "low": {
+        "num": 1,
+        "den": 2
+      },
+      "high": {
+        "num": 2,
+        "den": 1
+      },
+      "lowPhrase": "0,5",
+      "highPhrase": "двох",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "57",
+      "key": [
+        57
+      ],
+      "code": 570000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 2010,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "135-1",
+      "key": [
+        135,
+        1
+      ],
+      "code": 1350100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 4962,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 50,
+        "den": 1
+      },
+      "lowPhrase": "п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "155-2",
+      "key": [
+        155,
+        2
+      ],
+      "code": 1550200,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 5499,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 3,
+        "den": 1
+      },
+      "lowPhrase": "три",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "161-1",
+      "key": [
+        161,
+        1
+      ],
+      "code": 1610100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 5715,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "162-3",
+      "key": [
+        162,
+        3
+      ],
+      "code": 1620300,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 5760,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "163",
+      "key": [
+        163
+      ],
+      "code": 1630000,
+      "headingOrdinal": 2,
+      "part": null,
+      "line": 5784,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "163-7",
+      "key": [
+        163,
+        7
+      ],
+      "code": 1630700,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 5922,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "164",
+      "key": [
+        164
+      ],
+      "code": 1640000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6198,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "164-5",
+      "key": [
+        164,
+        5
+      ],
+      "code": 1640500,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6303,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "164-15",
+      "key": [
+        164,
+        15
+      ],
+      "code": 1641500,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6510,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "164-16",
+      "key": [
+        164,
+        16
+      ],
+      "code": 1641600,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6531,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "165-1",
+      "key": [
+        165,
+        1
+      ],
+      "code": 1650100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6603,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 300,
+        "den": 1
+      },
+      "highPhrase": "трьохсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "165-1",
+      "key": [
+        165,
+        1
+      ],
+      "code": 1650100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6609,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "трьохсот",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "166-8",
+      "key": [
+        166,
+        8
+      ],
+      "code": 1660800,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6915,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "166-16",
+      "key": [
+        166,
+        16
+      ],
+      "code": 1661600,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 7137,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "166-17",
+      "key": [
+        166,
+        17
+      ],
+      "code": 1661700,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 7152,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "172-6",
+      "key": [
+        172,
+        6
+      ],
+      "code": 1720600,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 7704,
+      "excluded": false,
+      "kind": "band",
+      "low": {
+        "num": 150,
+        "den": 1
+      },
+      "high": {
+        "num": 750,
+        "den": 1
+      },
+      "lowPhrase": "150",
+      "highPhrase": "750",
+      "unit": "subsistenceMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "172-9-1",
+      "key": [
+        172,
+        9,
+        1
+      ],
+      "code": 1720901,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 7803,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 20,
+        "den": 1
+      },
+      "highPhrase": "двадцяти",
+      "unit": "subsistenceMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "184-1",
+      "key": [
+        184,
+        1
+      ],
+      "code": 1840100,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 8634,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 5,
+        "den": 1
+      },
+      "highPhrase": "п'яти",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "administrativeOffenses",
+      "article": "212-10",
+      "key": [
+        212,
+        10
+      ],
+      "code": 2121000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 11043,
+      "excluded": false,
+      "kind": "cap",
+      "high": {
+        "num": 3,
+        "den": 50
+      },
+      "highPhrase": "0,06",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "110-2",
+      "key": [
+        110,
+        2
+      ],
+      "code": 1100200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 3273,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 6000,
+        "den": 1
+      },
+      "lowPhrase": "шість тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "110-2",
+      "key": [
+        110,
+        2
+      ],
+      "code": 1100200,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 3276,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 18000,
+        "den": 1
+      },
+      "lowPhrase": "вісімнадцять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "111-1",
+      "key": [
+        111,
+        1
+      ],
+      "code": 1110100,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 3363,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "одну тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "160",
+      "key": [
+        160
+      ],
+      "code": 1600000,
+      "headingOrdinal": 1,
+      "part": 5,
+      "line": 4701,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 3,
+        "den": 50
+      },
+      "lowPhrase": "0,06",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "176",
+      "key": [
+        176
+      ],
+      "code": 1760000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 4989,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "176",
+      "key": [
+        176
+      ],
+      "code": 1760000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 4989,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "176",
+      "key": [
+        176
+      ],
+      "code": 1760000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 4989,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "182",
+      "key": [
+        182
+      ],
+      "code": 1820000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5091,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5178,
+      "excluded": false,
+      "kind": "band",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "high": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "ста",
+      "highPhrase": "двохсот п'ятдесяти",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5181,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "185",
+      "key": [
+        185
+      ],
+      "code": 1850000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 5184,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 600,
+        "den": 1
+      },
+      "lowPhrase": "шістсот",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "188-1",
+      "key": [
+        188,
+        1
+      ],
+      "code": 1880100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5274,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "188-1",
+      "key": [
+        188,
+        1
+      ],
+      "code": 1880100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5274,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "192",
+      "key": [
+        192
+      ],
+      "code": 1920000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5397,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 50,
+        "den": 1
+      },
+      "lowPhrase": "п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "192",
+      "key": [
+        192
+      ],
+      "code": 1920000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5397,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "197-1",
+      "key": [
+        197,
+        1
+      ],
+      "code": 1970100,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 5520,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "199",
+      "key": [
+        199
+      ],
+      "code": 1990000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5565,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "199",
+      "key": [
+        199
+      ],
+      "code": 1990000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5565,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 400,
+        "den": 1
+      },
+      "lowPhrase": "чотириста",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "201-1",
+      "key": [
+        201,
+        1
+      ],
+      "code": 2010100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5679,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 18,
+        "den": 1
+      },
+      "lowPhrase": "вісімнадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "201-1",
+      "key": [
+        201,
+        1
+      ],
+      "code": 2010100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5679,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 36,
+        "den": 1
+      },
+      "lowPhrase": "тридцять шість",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "201-2",
+      "key": [
+        201,
+        2
+      ],
+      "code": 2010200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5712,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 350,
+        "den": 1
+      },
+      "lowPhrase": "триста п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "201-2",
+      "key": [
+        201,
+        2
+      ],
+      "code": 2010200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5712,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "201-2",
+      "key": [
+        201,
+        2
+      ],
+      "code": 2010200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5712,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 3000,
+        "den": 1
+      },
+      "lowPhrase": "три тисячі",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "201-3",
+      "key": [
+        201,
+        3
+      ],
+      "code": 2010300,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5742,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 5000,
+        "den": 1
+      },
+      "lowPhrase": "п'ять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "201-3",
+      "key": [
+        201,
+        3
+      ],
+      "code": 2010300,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5742,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 10000,
+        "den": 1
+      },
+      "lowPhrase": "десять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "201-4",
+      "key": [
+        201,
+        4
+      ],
+      "code": 2010400,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5769,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 750,
+        "den": 1
+      },
+      "lowPhrase": "сімсот п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "201-4",
+      "key": [
+        201,
+        4
+      ],
+      "code": 2010400,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5769,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1500,
+        "den": 1
+      },
+      "lowPhrase": "одну тисячу п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "203-1",
+      "key": [
+        203,
+        1
+      ],
+      "code": 2030100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5796,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "203-1",
+      "key": [
+        203,
+        1
+      ],
+      "code": 2030100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5796,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "206",
+      "key": [
+        206
+      ],
+      "code": 2060000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5886,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "206-2",
+      "key": [
+        206,
+        2
+      ],
+      "code": 2060200,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5913,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "209",
+      "key": [
+        209
+      ],
+      "code": 2090000,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 5949,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 6000,
+        "den": 1
+      },
+      "lowPhrase": "шість тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "209",
+      "key": [
+        209
+      ],
+      "code": 2090000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5952,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 18000,
+        "den": 1
+      },
+      "lowPhrase": "вісімнадцять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "210",
+      "key": [
+        210
+      ],
+      "code": 2100000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 5994,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "210",
+      "key": [
+        210
+      ],
+      "code": 2100000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 5997,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 3000,
+        "den": 1
+      },
+      "lowPhrase": "три тисячі",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "212",
+      "key": [
+        212
+      ],
+      "code": 2120000,
+      "headingOrdinal": 1,
+      "part": 6,
+      "line": 6051,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 3000,
+        "den": 1
+      },
+      "lowPhrase": "три тисячі",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "212",
+      "key": [
+        212
+      ],
+      "code": 2120000,
+      "headingOrdinal": 1,
+      "part": 6,
+      "line": 6051,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 5000,
+        "den": 1
+      },
+      "lowPhrase": "п'ять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "212",
+      "key": [
+        212
+      ],
+      "code": 2120000,
+      "headingOrdinal": 1,
+      "part": 6,
+      "line": 6051,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 7000,
+        "den": 1
+      },
+      "lowPhrase": "сім тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "212-1",
+      "key": [
+        212,
+        1
+      ],
+      "code": 2120100,
+      "headingOrdinal": 1,
+      "part": 5,
+      "line": 6084,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "212-1",
+      "key": [
+        212,
+        1
+      ],
+      "code": 2120100,
+      "headingOrdinal": 1,
+      "part": 5,
+      "line": 6084,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 3000,
+        "den": 1
+      },
+      "lowPhrase": "три тисячі",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "212-1",
+      "key": [
+        212,
+        1
+      ],
+      "code": 2120100,
+      "headingOrdinal": 1,
+      "part": 5,
+      "line": 6084,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 5000,
+        "den": 1
+      },
+      "lowPhrase": "п'ять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "218-1",
+      "key": [
+        218,
+        1
+      ],
+      "code": 2180100,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 6135,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 10000,
+        "den": 1
+      },
+      "lowPhrase": "десять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "219",
+      "key": [
+        219
+      ],
+      "code": 2190000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6153,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "222-1",
+      "key": [
+        222,
+        1
+      ],
+      "code": 2220100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6240,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "222-1",
+      "key": [
+        222,
+        1
+      ],
+      "code": 2220100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6243,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "222-1",
+      "key": [
+        222,
+        1
+      ],
+      "code": 2220100,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6246,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "222-2",
+      "key": [
+        222,
+        2
+      ],
+      "code": 2220200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6267,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 30000,
+        "den": 1
+      },
+      "lowPhrase": "тридцять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "222-2",
+      "key": [
+        222,
+        2
+      ],
+      "code": 2220200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6270,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 30000,
+        "den": 1
+      },
+      "lowPhrase": "тридцять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "222-2",
+      "key": [
+        222,
+        2
+      ],
+      "code": 2220200,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6273,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 180000,
+        "den": 1
+      },
+      "lowPhrase": "сто вісімдесят тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "223-1",
+      "key": [
+        223,
+        1
+      ],
+      "code": 2230100,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 6294,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "224",
+      "key": [
+        224
+      ],
+      "code": 2240000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6327,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "224",
+      "key": [
+        224
+      ],
+      "code": 2240000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6327,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "227",
+      "key": [
+        227
+      ],
+      "code": 2270000,
+      "headingOrdinal": 1,
+      "part": null,
+      "line": 6348,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "229",
+      "key": [
+        229
+      ],
+      "code": 2290000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6378,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "229",
+      "key": [
+        229
+      ],
+      "code": 2290000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6378,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "229",
+      "key": [
+        229
+      ],
+      "code": 2290000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6378,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "232-1",
+      "key": [
+        232,
+        1
+      ],
+      "code": 2320100,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6441,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "232-1",
+      "key": [
+        232,
+        1
+      ],
+      "code": 2320100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6444,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "232-2",
+      "key": [
+        232,
+        2
+      ],
+      "code": 2320200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6468,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "233",
+      "key": [
+        233
+      ],
+      "code": 2330000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6519,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "239-1",
+      "key": [
+        239,
+        1
+      ],
+      "code": 2390100,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6618,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "240",
+      "key": [
+        240
+      ],
+      "code": 2400000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6678,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 30,
+        "den": 1
+      },
+      "lowPhrase": "тридцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "240",
+      "key": [
+        240
+      ],
+      "code": 2400000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6678,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "240-1",
+      "key": [
+        240,
+        1
+      ],
+      "code": 2400100,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 6705,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "246",
+      "key": [
+        246
+      ],
+      "code": 2460000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6834,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "246",
+      "key": [
+        246
+      ],
+      "code": 2460000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6837,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 60,
+        "den": 1
+      },
+      "lowPhrase": "шістдесят",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "248",
+      "key": [
+        248
+      ],
+      "code": 2480000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 6870,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "254",
+      "key": [
+        254
+      ],
+      "code": 2540000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6981,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "254",
+      "key": [
+        254
+      ],
+      "code": 2540000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 6984,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "258-5",
+      "key": [
+        258,
+        5
+      ],
+      "code": 2580500,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 7308,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 6000,
+        "den": 1
+      },
+      "lowPhrase": "шість тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "258-5",
+      "key": [
+        258,
+        5
+      ],
+      "code": 2580500,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 7311,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 18000,
+        "den": 1
+      },
+      "lowPhrase": "вісімнадцять тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "265",
+      "key": [
+        265
+      ],
+      "code": 2650000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 7521,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "270",
+      "key": [
+        270
+      ],
+      "code": 2700000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 7665,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "270",
+      "key": [
+        270
+      ],
+      "code": 2700000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 7665,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "270-1",
+      "key": [
+        270,
+        1
+      ],
+      "code": 2700100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 7695,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "270-1",
+      "key": [
+        270,
+        1
+      ],
+      "code": 2700100,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 7695,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 8115,
+      "excluded": false,
+      "kind": "band",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "high": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "ста",
+      "highPhrase": "двохсот п'ятдесяти",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "289",
+      "key": [
+        289
+      ],
+      "code": 2890000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 8121,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "301",
+      "key": [
+        301
+      ],
+      "code": 3010000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 8442,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "306",
+      "key": [
+        306
+      ],
+      "code": 3060000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 8652,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "360",
+      "key": [
+        360
+      ],
+      "code": 3600000,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 9969,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 1000,
+        "den": 1
+      },
+      "lowPhrase": "тисячу",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "361",
+      "key": [
+        361
+      ],
+      "code": 3610000,
+      "headingOrdinal": 1,
+      "part": 6,
+      "line": 10020,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 300,
+        "den": 1
+      },
+      "lowPhrase": "триста",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "364",
+      "key": [
+        364
+      ],
+      "code": 3640000,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 10158,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "364",
+      "key": [
+        364
+      ],
+      "code": 3640000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 10161,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "366-2",
+      "key": [
+        366,
+        2
+      ],
+      "code": 3660200,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 10287,
+      "excluded": false,
+      "kind": "band",
+      "low": {
+        "num": 750,
+        "den": 1
+      },
+      "high": {
+        "num": 2500,
+        "den": 1
+      },
+      "lowPhrase": "750",
+      "highPhrase": "2500",
+      "unit": "subsistenceMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "366-2",
+      "key": [
+        366,
+        2
+      ],
+      "code": 3660200,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 10293,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 2500,
+        "den": 1
+      },
+      "lowPhrase": "2500",
+      "unit": "subsistenceMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "368",
+      "key": [
+        368
+      ],
+      "code": 3680000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 10368,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 100,
+        "den": 1
+      },
+      "lowPhrase": "сто",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "368",
+      "key": [
+        368
+      ],
+      "code": 3680000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 10368,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 200,
+        "den": 1
+      },
+      "lowPhrase": "двісті",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "368",
+      "key": [
+        368
+      ],
+      "code": 3680000,
+      "headingOrdinal": 1,
+      "part": 4,
+      "line": 10368,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 3
+    },
+    {
+      "act": "criminal",
+      "article": "368-5",
+      "key": [
+        368,
+        5
+      ],
+      "code": 3680500,
+      "headingOrdinal": 1,
+      "part": 1,
+      "line": 10467,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 3000,
+        "den": 1
+      },
+      "lowPhrase": "три тисячі",
+      "unit": "subsistenceMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "369-3",
+      "key": [
+        369,
+        3
+      ],
+      "code": 3690300,
+      "headingOrdinal": 1,
+      "part": 3,
+      "line": 10569,
+      "excluded": false,
+      "kind": "above",
+      "low": {
+        "num": 20,
+        "den": 1
+      },
+      "lowPhrase": "двадцять",
+      "unit": "subsistenceMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "416",
+      "key": [
+        416
+      ],
+      "code": 4160000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 11640,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 600,
+        "den": 1
+      },
+      "lowPhrase": "шістсот",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "416",
+      "key": [
+        416
+      ],
+      "code": 4160000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 11643,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 60000,
+        "den": 1
+      },
+      "lowPhrase": "шістдесят тисяч",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    },
+    {
+      "act": "criminal",
+      "article": "425",
+      "key": [
+        425
+      ],
+      "code": 4250000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 11820,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 250,
+        "den": 1
+      },
+      "lowPhrase": "двісті п'ятдесят",
+      "unit": "taxFreeMinimum",
+      "index": 1
+    },
+    {
+      "act": "criminal",
+      "article": "425",
+      "key": [
+        425
+      ],
+      "code": 4250000,
+      "headingOrdinal": 1,
+      "part": 2,
+      "line": 11820,
+      "excluded": false,
+      "kind": "atLeast",
+      "low": {
+        "num": 500,
+        "den": 1
+      },
+      "lowPhrase": "п'ятсот",
+      "unit": "taxFreeMinimum",
+      "index": 2
+    }
+  ],
+  "survey": {
+    "administrativeOffenses": {
+      "sanction": 1229,
+      "fine": 49,
+      "rate": 0,
+      "cap": 7,
+      "band": 2,
+      "atLeast": 11,
+      "above": 4
+    },
+    "criminal": {
+      "sanction": 317,
+      "fine": 30,
+      "rate": 0,
+      "cap": 0,
+      "band": 3,
+      "atLeast": 81,
+      "above": 11
+    }
+  },
+  "closedMeetings": [
+    [
+      "administrativeOffenses",
+      1746,
+      1752
+    ],
+    [
+      "criminal",
+      5178,
+      5181
+    ],
+    [
+      "criminal",
+      8115,
+      8121
+    ]
+  ],
+  "cleanCuts": [
+    [
+      "administrativeOffenses",
+      6603,
+      6609
+    ],
+    [
+      "criminal",
+      10287,
+      10293
+    ]
+  ],
   "counts": {
     "cap": 2,
-    "band": 2,
+    "band": 3,
     "fineBand": 4,
-    "floor": 3
+    "termBand": 2,
+    "floor": 4
   }
 }

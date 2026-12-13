@@ -103,6 +103,110 @@ def floorsOk (xs : List Floor) : Bool :=
       decide (0 < item.code) && decide (0 < item.headingOrdinal) &&
       decide (0 < item.index) && decide (0 < item.line)
 
+/-- A band of a prison term in years: ``на строк від A до B років``. -/
+structure TermBand where
+  act : Act
+  code : Nat
+  headingOrdinal : Nat
+  part : Nat
+  index : Nat
+  line : Nat
+  low : Frac
+  high : Frac
+  excluded : Bool
+deriving Repr, DecidableEq, BEq
+
+def termBandsOk (xs : List TermBand) : Bool :=
+  xs.all fun item =>
+    Frac.wf item.low && Frac.wf item.high && Frac.le item.low item.high &&
+      decide (0 < item.code) && decide (0 < item.headingOrdinal) &&
+      decide (0 < item.index) && decide (0 < item.line)
+
+/-- One end of a value condition. `closed n` includes `n`: ``не перевищує n``
+as a high end, ``n і більше`` as a low end, and both ends of ``від a до b``.
+`strict n` leaves `n` out: ``перевищує n``, ``більше n``. -/
+inductive End
+  | none
+  | closed (n : Frac)
+  | strict (n : Frac)
+deriving Repr, DecidableEq, BEq, Inhabited
+
+/-- The value is on the allowed side of a high end. -/
+def End.below : End → Frac → Bool
+  | End.none, _ => true
+  | End.closed n, v => Frac.le v n
+  | End.strict n, v => Frac.lt v n
+
+/-- The value is on the allowed side of a low end. -/
+def End.above : End → Frac → Bool
+  | End.none, _ => true
+  | End.closed n, v => Frac.le n v
+  | End.strict n, v => Frac.lt n v
+
+def End.wf : End → Bool
+  | End.none => true
+  | End.closed n => Frac.wf n
+  | End.strict n => Frac.wf n
+
+/-- The two measures of value in the codes. One is never converted into the other. -/
+inductive MoneyUnit
+  | taxFreeMinimum
+  | subsistenceMinimum
+deriving Repr, DecidableEq, BEq, Inhabited
+
+/-- One mention of a value counted in minimums, anywhere in the two codes. -/
+structure Condition where
+  act : Act
+  unit : MoneyUnit
+  code : Nat
+  headingOrdinal : Nat
+  part : Nat
+  index : Nat
+  line : Nat
+  low : End
+  high : End
+  excluded : Bool
+deriving Repr, DecidableEq, BEq
+
+def Condition.holds (c : Condition) (v : Frac) : Bool :=
+  c.low.above v && c.high.below v
+
+def conditionsOk (xs : List Condition) : Bool :=
+  xs.all fun item =>
+    item.low.wf && item.high.wf &&
+      (item.low != End.none || item.high != End.none) &&
+      decide (0 < item.code) && decide (0 < item.headingOrdinal) &&
+      decide (0 < item.index) && decide (0 < item.line)
+
+def sameArticle (a b : Condition) : Bool :=
+  (a.act == b.act) && (a.unit == b.unit) &&
+    decide (a.code = b.code) && decide (a.headingOrdinal = b.headingOrdinal)
+
+/-- The closed high end of `a` is the closed low end of `b`. -/
+def closedMeet (a b : Condition) : Bool :=
+  match a.high, b.low with
+  | End.closed x, End.closed y => Frac.eq x y
+  | _, _ => false
+
+/-- The closed high end of `a` is the strict low end of `b`. -/
+def cleanCut (a b : Condition) : Bool :=
+  match a.high, b.low with
+  | End.closed x, End.strict y => Frac.eq x y
+  | _, _ => false
+
+def pairsWhere (test : Condition → Condition → Bool) (xs : List Condition) :
+    List (Act × Nat × Nat) :=
+  xs.flatMap fun a =>
+    (xs.filter fun b => sameArticle a b && test a b).map fun b => (a.act, a.line, b.line)
+
+/-- Every pair of conditions of one article whose closed ends meet. -/
+def closedMeetings (xs : List Condition) : List (Act × Nat × Nat) :=
+  pairsWhere closedMeet xs
+
+/-- Every pair of conditions of one article cut cleanly at one number. -/
+def cleanCuts (xs : List Condition) : List (Act × Nat × Nat) :=
+  pairsWhere cleanCut xs
+
 def half : Frac := { num := 1, den := 2 }
 
 def whole (n : Nat) : Frac := { num := n, den := 1 }
@@ -143,6 +247,49 @@ def largeSize (v : Frac) : Bool :=
 /-- Note 4 to article 185: ``в шістсот і більше разів``. -/
 def especiallyLargeSize (v : Frac) : Bool :=
   Frac.le (whole 600) v
+
+/-- Article 289, part two: a vehicle whose value ``становить від ста до двохсот п'ятдесяти``. -/
+def vehicleSecond (v : Frac) : Bool :=
+  inBand (whole 100) (whole 250) v
+
+/-- Article 289, part three: a vehicle whose value is ``у двісті п'ятдесят і більше разів``
+the minimum. -/
+def vehicleThird (v : Frac) : Bool :=
+  Frac.le (whole 250) v
+
+/-- Article 212-10 of the Code of Administrative Offences: the value ``не перевищує 0,06``. -/
+def giftUpTo (v : Frac) : Bool :=
+  Frac.le v { num := 3, den := 50 }
+
+/-- The note to article 160 of the Criminal Code: the value ``перевищує 0,06``. -/
+def giftAbove (v : Frac) : Bool :=
+  Frac.lt { num := 3, den := 50 } v
+
+/-- Article 172-6 of the Code of Administrative Offences: the declared data differ
+``на суму від 150 до 750`` subsistence minimums. -/
+def declarationAdministrative (v : Frac) : Bool :=
+  inBand (whole 150) (whole 750) v
+
+/-- Article 366-2 of the Criminal Code, part one: ``на суму від 750 до 2500``. -/
+def declarationCriminalFirst (v : Frac) : Bool :=
+  inBand (whole 750) (whole 2500) v
+
+/-- A proposal: part one of article 366-2 starts above 750. -/
+def declarationCriminalFirstAmended (v : Frac) : Bool :=
+  Frac.lt (whole 750) v && Frac.le v (whole 2500)
+
+/-- Article 366-2 of the Criminal Code, part two: ``на суму понад 2500``. -/
+def declarationCriminalSecond (v : Frac) : Bool :=
+  Frac.lt (whole 2500) v
+
+/-- Article 172-9-1 of the Code of Administrative Offences: the gain ``не перевищує двадцяти``
+subsistence minimums. -/
+def betUpTo (v : Frac) : Bool :=
+  Frac.le v (whole 20)
+
+/-- Article 369-3 of the Criminal Code, part three: the gain ``перевищує двадцять``. -/
+def betAbove (v : Frac) : Bool :=
+  Frac.lt (whole 20) v
 
 /-- Article 165-1, first of the two sum parts: ``не перевищує трьохсот``. -/
 def unpaidUpTo (v : Frac) : Bool :=
@@ -223,6 +370,94 @@ every value falls under exactly one of them. -/
 theorem unpaid_parts_partition (v : Frac) :
     (unpaidUpTo v && unpaidAbove v) = false ∧ (unpaidUpTo v || unpaidAbove v) = true := by
   simp [unpaidUpTo, unpaidAbove, Frac.le, Frac.lt, whole]
+  omega
+
+/-- For every number and every value: a closed high end and a closed low end
+at the same number are both satisfied exactly at that number. -/
+theorem closed_ends_meet_exactly_there (n v : Frac) :
+    ((End.closed n).below v && (End.closed n).above v) = true ↔ Frac.same v n := by
+  simp only [End.below, End.above, Frac.le, Frac.same, Bool.and_eq_true, decide_eq_true_iff]
+  constructor
+  · intro h
+    exact Nat.le_antisymm h.1 h.2
+  · intro h
+    exact ⟨Nat.le_of_eq h, Nat.le_of_eq h.symm⟩
+
+/-- For every number and every value: a closed high end and a strict low end
+at the same number are never both satisfied, and one of them always is. -/
+theorem closed_and_open_ends_cut_cleanly (n v : Frac) :
+    ((End.closed n).below v && (End.strict n).above v) = false ∧
+      ((End.closed n).below v || (End.strict n).above v) = true := by
+  simp only [End.below, End.above, Frac.le, Frac.lt]
+  by_cases h : v.num * n.den ≤ n.num * v.den
+  · have h2 : ¬ n.num * v.den < v.num * n.den := Nat.not_lt.mpr h
+    simp [h, h2]
+  · have h2 : n.num * v.den < v.num * n.den := Nat.lt_of_not_le h
+    simp [h, h2]
+
+/-- At two hundred fifty minimums a vehicle falls under parts two and three of article 289. -/
+theorem two_hundred_fifty_is_in_both_vehicle_parts :
+    vehicleSecond (whole 250) = true ∧ vehicleThird (whole 250) = true := by decide
+
+/-- For every value, parts two and three of article 289 meet exactly at two hundred fifty. -/
+theorem vehicle_parts_meet_at_250 (v : Frac) :
+    (vehicleSecond v && vehicleThird v) = true ↔ Frac.same v (whole 250) := by
+  simp [vehicleSecond, vehicleThird, inBand, Frac.le, Frac.same, whole]
+  omega
+
+/-- The prison terms of parts two and three of article 289, five to eight and
+eight to twelve years, share one length only. -/
+theorem vehicle_term_bands_share_only_eight (x : Frac) :
+    (inBand (whole 5) (whole 8) x && inBand (whole 8) (whole 12) x) = true ↔
+      Frac.same x (whole 8) := by
+  simp [inBand, Frac.le, Frac.same, whole]
+  omega
+
+/-- A control case across the two codes. Every value of an election gift falls
+under exactly one of article 212-10 of the Code of Administrative Offences and
+the note to article 160 of the Criminal Code. -/
+theorem gift_parts_cut_cleanly (v : Frac) :
+    (giftUpTo v && giftAbove v) = false ∧ (giftUpTo v || giftAbove v) = true := by
+  simp [giftUpTo, giftAbove, Frac.le, Frac.lt]
+  omega
+
+/-- At 750 subsistence minimums the difference falls under the administrative
+article and under part one of the criminal article. -/
+theorem seven_hundred_fifty_is_administrative_and_criminal :
+    declarationAdministrative (whole 750) = true ∧
+      declarationCriminalFirst (whole 750) = true := by decide
+
+/-- For every difference, article 172-6 of the Code of Administrative Offences and
+part one of article 366-2 of the Criminal Code are both true exactly at 750. -/
+theorem declaration_codes_meet_at_750 (v : Frac) :
+    (declarationAdministrative v && declarationCriminalFirst v) = true ↔
+      Frac.same v (whole 750) := by
+  simp [declarationAdministrative, declarationCriminalFirst, inBand, Frac.le, Frac.same, whole]
+  omega
+
+/-- Inside article 366-2 the two parts are cut cleanly at 2500. -/
+theorem declaration_criminal_parts_cut_cleanly (v : Frac) :
+    (declarationCriminalFirst v && declarationCriminalSecond v) = false := by
+  simp [declarationCriminalFirst, declarationCriminalSecond, inBand, Frac.le, Frac.lt, whole]
+
+/-- With the proposal, every difference from 150 up falls under exactly one of
+the administrative article, part one, and part two of the criminal article. -/
+theorem amended_declaration_partition (v : Frac) (h : Frac.le (whole 150) v = true) :
+    (declarationAdministrative v && declarationCriminalFirstAmended v) = false ∧
+      (declarationAdministrative v && declarationCriminalSecond v) = false ∧
+      (declarationCriminalFirstAmended v && declarationCriminalSecond v) = false ∧
+      (declarationAdministrative v || declarationCriminalFirstAmended v ||
+        declarationCriminalSecond v) = true := by
+  simp [declarationAdministrative, declarationCriminalFirstAmended, declarationCriminalSecond,
+    inBand, Frac.le, Frac.lt, whole] at h ⊢
+  omega
+
+/-- A control case across the two codes. Every gain from a bet falls under exactly
+one of article 172-9-1 of the Code of Administrative Offences and part three of
+article 369-3 of the Criminal Code. -/
+theorem bet_parts_cut_cleanly (v : Frac) :
+    (betUpTo v && betAbove v) = false ∧ (betUpTo v || betAbove v) = true := by
+  simp [betUpTo, betAbove, Frac.le, Frac.lt, whole]
   omega
 
 end TheftThresholds
