@@ -527,6 +527,56 @@ def holes(conditions: list[dict]) -> list[list]:
     return found
 
 
+# Pairs of the two codes on one subject and one measure, matched by reading both
+# texts. Each side is ``(line, index in its article)``.
+CROSS_PAIRS = [
+    {"subject": "declaration", "lower": [7704, 1], "upper": [10287, 1]},
+    {"subject": "sportsBet", "lower": [7803, 1], "upper": [10569, 1]},
+    {"subject": "voterGift", "lower": [11043, 1], "upper": [4701, 1]},
+    {"subject": "stateProperty", "lower": [8634, 1], "upper": [10158, 1]},
+    {"subject": "singleContribution", "lower": [6609, 2], "upper": [6084, 1]},
+]
+EXPECTED_JUNCTIONS = ["closedMeet", "cleanCut", "cleanCut", "hole", "noUpperEnd"]
+
+
+def condition_at(conditions: list[dict], act: str, line: int, index: int) -> dict:
+    found = [
+        record
+        for record in conditions
+        if record["act"] == act and record["line"] == line and record["index"] == index
+    ]
+    if len(found) != 1:
+        raise ParseError(f"cross pair side {act} {line} {index}: {len(found)} conditions")
+    return found[0]
+
+
+def junction(first: dict, second: dict) -> str:
+    high = ends_of(first)[1]
+    low = ends_of(second)[0]
+    if high is None or low is None:
+        return "noUpperEnd"
+    if below(high[1:], low[1:]):
+        return "hole"
+    if below(low[1:], high[1:]):
+        return "overlap"
+    if high[0] and low[0]:
+        return "closedMeet"
+    if not high[0] and not low[0]:
+        return "openMeet"
+    return "cleanCut"
+
+
+def cross_junctions(conditions: list[dict]) -> list[dict]:
+    found = []
+    for pair in CROSS_PAIRS:
+        first = condition_at(conditions, "administrativeOffenses", *pair["lower"])
+        second = condition_at(conditions, "criminal", *pair["upper"])
+        if first["unit"] != second["unit"]:
+            raise ParseError(f"cross pair units {pair}")
+        found.append({**pair, "junction": junction(first, second)})
+    return found
+
+
 def git_head(path: Path) -> str:
     result = subprocess.run(
         ["git", "-C", str(path), "rev-parse", "HEAD"],
@@ -646,6 +696,9 @@ def check_corpus(data: dict) -> None:
         raise ParseError(f"open meetings {data['openMeetings']}")
     if data["holes"] != EXPECTED_HOLES:
         raise ParseError(f"holes {data['holes']}")
+    junctions = [pair["junction"] for pair in data["crossPairs"]]
+    if junctions != EXPECTED_JUNCTIONS:
+        raise ParseError(f"cross junctions {junctions}")
     high_ends = sum(1 for record in data["conditions"] if ends_of(record)[1] is not None)
     if high_ends != EXPECTED_HIGH_ENDS:
         raise ParseError(f"high ends {high_ends}")
@@ -904,6 +957,33 @@ def emit_lean(data: dict) -> str:
         "theorem high_end_count :",
         f"    (conditions.filter (·.high != End.none)).length = {EXPECTED_HIGH_ENDS} := by decide",
         "",
+        "/-- Pairs of the two codes on one subject and one measure, matched by hand. -/",
+        "def crossPairs : List CrossPair := [",
+        *[
+            f"  {{ lowerLine := {pair['lower'][0]}, lowerIndex := {pair['lower'][1]}, "
+            f"upperLine := {pair['upper'][0]}, upperIndex := {pair['upper'][1]} }},"
+            for pair in data["crossPairs"]
+        ],
+        "]",
+        "",
+        "/-- How the two conditions of every matched pair stand to each other. -/",
+        "theorem cross_junctions :",
+        "    crossJunctions conditions crossPairs = ["
+        + ", ".join(f"some Junction.{pair['junction']}" for pair in data["crossPairs"])
+        + "] := by decide",
+        "",
+        "/-- The numbers inside `statePropertyUpTo`, `substantialDamage` and",
+        "`evasionSignificant` are the stored lines. -/",
+        "theorem cross_numbers_are_stored :",
+        "    (conditionAt conditions Act.administrativeOffenses 8634 1).map (·.high) =",
+        "        some (End.closed (whole 5)) ∧",
+        "      (conditionAt conditions Act.criminal 10158 1).map (·.low) =",
+        "        some (End.closed (whole 100)) ∧",
+        "      (conditionAt conditions Act.administrativeOffenses 6609 2).map (·.low) =",
+        "        some (End.strict (whole 300)) ∧",
+        "      (conditionAt conditions Act.criminal 6084 1).map (·.low) =",
+        "        some (End.closed (whole 1000)) := by decide",
+        "",
         "/-- The numbers inside `pettyFirst` and `pettySecond` are the stored lines of article 51. -/",
         "theorem petty_parts_are_stored :",
         "    " + stored("caps", ao, 510000, 1746, ["Frac.eq item.high half"]) + " ∧",
@@ -1081,6 +1161,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "cleanCuts": pairs_where(conditions, False),
         "openMeetings": open_meetings(conditions),
         "holes": holes(conditions),
+        "crossPairs": cross_junctions(conditions),
     }
     data["counts"] = counts_of(records)
     check_corpus(data)
@@ -1107,6 +1188,8 @@ def main() -> None:
     print("clean cuts", data["cleanCuts"])
     print("open meetings", data["openMeetings"])
     print("holes", data["holes"])
+    for pair in data["crossPairs"]:
+        print("cross", pair["subject"], pair["lower"], pair["upper"], pair["junction"])
     for record in data["records"]:
         print(
             f"{record['act']} L{record['line']} art {record['article']} {record['kind']} "

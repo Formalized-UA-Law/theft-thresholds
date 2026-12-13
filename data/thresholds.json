@@ -2903,6 +2903,68 @@
   ],
   "openMeetings": [],
   "holes": [],
+  "crossPairs": [
+    {
+      "subject": "declaration",
+      "lower": [
+        7704,
+        1
+      ],
+      "upper": [
+        10287,
+        1
+      ],
+      "junction": "closedMeet"
+    },
+    {
+      "subject": "sportsBet",
+      "lower": [
+        7803,
+        1
+      ],
+      "upper": [
+        10569,
+        1
+      ],
+      "junction": "cleanCut"
+    },
+    {
+      "subject": "voterGift",
+      "lower": [
+        11043,
+        1
+      ],
+      "upper": [
+        4701,
+        1
+      ],
+      "junction": "cleanCut"
+    },
+    {
+      "subject": "stateProperty",
+      "lower": [
+        8634,
+        1
+      ],
+      "upper": [
+        10158,
+        1
+      ],
+      "junction": "hole"
+    },
+    {
+      "subject": "singleContribution",
+      "lower": [
+        6609,
+        2
+      ],
+      "upper": [
+        6084,
+        1
+      ],
+      "junction": "noUpperEnd"
+    }
+  ],
   "counts": {
     "cap": 2,
     "band": 3,

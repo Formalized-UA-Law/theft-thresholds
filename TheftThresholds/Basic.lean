@@ -255,6 +255,51 @@ decided outside this kernel. -/
 def holes (xs : List Condition) : List (Act × Nat × Nat) :=
   pairsWhere (holeBetween xs) xs
 
+/-- How the high end of a lower condition stands to the low end of a higher one. -/
+inductive Junction
+  | noUpperEnd
+  | hole
+  | closedMeet
+  | cleanCut
+  | openMeet
+  | overlap
+deriving Repr, DecidableEq, BEq, Inhabited
+
+/-- `noUpperEnd`: the first condition has no high end, or the second no low end.
+`hole`: the high end is below the low end. `overlap`: it is above it. At one
+number the kinds of the two ends decide. -/
+def junction (a b : Condition) : Junction :=
+  match a.high.value, b.low.value with
+  | some x, some y =>
+      if Frac.lt x y then Junction.hole
+      else if Frac.lt y x then Junction.overlap
+      else if closedMeet a b then Junction.closedMeet
+      else if openMeet a b then Junction.openMeet
+      else Junction.cleanCut
+  | _, _ => Junction.noUpperEnd
+
+/-- Two conditions of the two codes on one subject and one measure, matched by
+hand. The first is in the Code of Administrative Offences, the second in the
+Criminal Code. Each is named by its line and its index in its article. -/
+structure CrossPair where
+  lowerLine : Nat
+  lowerIndex : Nat
+  upperLine : Nat
+  upperIndex : Nat
+deriving Repr, DecidableEq, BEq
+
+def conditionAt (xs : List Condition) (act : Act) (line index : Nat) : Option Condition :=
+  xs.find? fun c => (c.act == act) && decide (c.line = line) && decide (c.index = index)
+
+/-- The junction of every matched pair. `none` marks a pair that is not stored,
+or whose two conditions count in different units. -/
+def crossJunctions (xs : List Condition) (pairs : List CrossPair) : List (Option Junction) :=
+  pairs.map fun p =>
+    match conditionAt xs Act.administrativeOffenses p.lowerLine p.lowerIndex,
+        conditionAt xs Act.criminal p.upperLine p.upperIndex with
+    | some a, some b => if a.unit == b.unit then some (junction a b) else none
+    | _, _ => none
+
 def half : Frac := { num := 1, den := 2 }
 
 def whole (n : Nat) : Frac := { num := n, den := 1 }
@@ -346,6 +391,21 @@ def unpaidUpTo (v : Frac) : Bool :=
 /-- Article 165-1, second of the two sum parts: ``більше трьохсот``. -/
 def unpaidAbove (v : Frac) : Bool :=
   Frac.lt (whole 300) v
+
+/-- Article 184-1 of the Code of Administrative Offences: the damage to the state
+``не перевищує п'яти``. -/
+def statePropertyUpTo (v : Frac) : Bool :=
+  Frac.le v (whole 5)
+
+/-- Note 3 to article 364 of the Criminal Code: substantial damage is damage that
+``в сто і більше разів`` exceeds the minimum. -/
+def substantialDamage (v : Frac) : Bool :=
+  Frac.le (whole 100) v
+
+/-- The note to article 212-1 of the Criminal Code: a significant sum of unpaid
+contribution is ``в тисячу і більше разів`` the minimum. -/
+def evasionSignificant (v : Frac) : Bool :=
+  Frac.le (whole 1000) v
 
 /-- At one half of a minimum both parts of article 51 are true as written. -/
 theorem half_is_in_both_petty_parts :
@@ -548,6 +608,28 @@ the note to article 160 of the Criminal Code. -/
 theorem gift_parts_cut_cleanly (v : Frac) :
     (giftUpTo v && giftAbove v) = false ∧ (giftUpTo v || giftAbove v) = true := by
   simp [giftUpTo, giftAbove, Frac.le, Frac.lt]
+  omega
+
+/-- For every damage: article 184-1 of the Code of Administrative Offences and
+the substantial damage of article 364 of the Criminal Code are never both true,
+and neither is true exactly above five and below one hundred minimums. -/
+theorem state_property_hole (v : Frac) (hd : 0 < v.den) :
+    (statePropertyUpTo v && substantialDamage v) = false ∧
+      ((statePropertyUpTo v || substantialDamage v) = false ↔
+        Frac.lt (whole 5) v = true ∧ Frac.lt v (whole 100) = true) := by
+  simp [statePropertyUpTo, substantialDamage, Frac.le, Frac.lt, whole]
+  omega
+
+/-- Six minimums of damage fall under neither of the two. -/
+theorem six_is_in_the_state_property_hole :
+    statePropertyUpTo (whole 6) = false ∧ substantialDamage (whole 6) = false := by decide
+
+/-- For every sum: where the Criminal Code calls an unpaid contribution
+significant, the second sum part of article 165-1 of the Code of
+Administrative Offences is true as well. The sum does not tell the two apart. -/
+theorem evasion_sum_is_also_unpaid_sum (v : Frac) (hd : 0 < v.den)
+    (h : evasionSignificant v = true) : unpaidAbove v = true := by
+  simp [evasionSignificant, unpaidAbove, Frac.le, Frac.lt, whole] at h ⊢
   omega
 
 /-- At 750 subsistence minimums the difference falls under the administrative

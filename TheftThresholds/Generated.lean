@@ -193,6 +193,31 @@ theorem no_holes :
 theorem high_end_count :
     (conditions.filter (·.high != End.none)).length = 12 := by decide
 
+/-- Pairs of the two codes on one subject and one measure, matched by hand. -/
+def crossPairs : List CrossPair := [
+  { lowerLine := 7704, lowerIndex := 1, upperLine := 10287, upperIndex := 1 },
+  { lowerLine := 7803, lowerIndex := 1, upperLine := 10569, upperIndex := 1 },
+  { lowerLine := 11043, lowerIndex := 1, upperLine := 4701, upperIndex := 1 },
+  { lowerLine := 8634, lowerIndex := 1, upperLine := 10158, upperIndex := 1 },
+  { lowerLine := 6609, lowerIndex := 2, upperLine := 6084, upperIndex := 1 },
+]
+
+/-- How the two conditions of every matched pair stand to each other. -/
+theorem cross_junctions :
+    crossJunctions conditions crossPairs = [some Junction.closedMeet, some Junction.cleanCut, some Junction.cleanCut, some Junction.hole, some Junction.noUpperEnd] := by decide
+
+/-- The numbers inside `statePropertyUpTo`, `substantialDamage` and
+`evasionSignificant` are the stored lines. -/
+theorem cross_numbers_are_stored :
+    (conditionAt conditions Act.administrativeOffenses 8634 1).map (·.high) =
+        some (End.closed (whole 5)) ∧
+      (conditionAt conditions Act.criminal 10158 1).map (·.low) =
+        some (End.closed (whole 100)) ∧
+      (conditionAt conditions Act.administrativeOffenses 6609 2).map (·.low) =
+        some (End.strict (whole 300)) ∧
+      (conditionAt conditions Act.criminal 6084 1).map (·.low) =
+        some (End.closed (whole 1000)) := by decide
+
 /-- The numbers inside `pettyFirst` and `pettySecond` are the stored lines of article 51. -/
 theorem petty_parts_are_stored :
     caps.any (fun item => (item.act == Act.administrativeOffenses) && decide (item.code = 510000) && decide (item.line = 1746) && Frac.eq item.high half) = true ∧
